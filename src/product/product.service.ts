@@ -1,6 +1,5 @@
 import { Injectable } from '@nestjs/common';
 import { CreateProductDto } from './dto/create-product.dto';
-import { UpdateProductDto } from './dto/update-product.dto';
 import { Product } from './entities/product.entity';
 import { promises as fs } from 'fs';
 import { join } from 'path';
@@ -9,7 +8,7 @@ type DbShape = { products: Product[] };
 
 @Injectable()
 export class ProductService {
-  //json path
+  //Link to the json folder in the current work dir
   private readonly dbPath = join(process.cwd(), 'db.json');
 
   //to be sure that the json exist
