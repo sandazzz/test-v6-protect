@@ -16,10 +16,12 @@ export class CreateProductDto {
   description: string;
 
   @IsNumber()
+  @IsNotEmpty()
   @IsPositive({ message: 'Le prix doit être un nombre positif' })
   price: number;
 
   @IsNumber()
+  @IsNotEmpty()
   @Min(0, { message: 'La quantité doit être au minimum 0' })
   quantity: number;
 }

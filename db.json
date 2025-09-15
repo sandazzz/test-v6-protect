@@ -1,13 +1,6 @@
 {
   "products": [
     {
-      "id": 1,
-      "nom": "Clavier mécanique",
-      "description": "Clavier mécanique rétroéclairé avec switches rouges.",
-      "prix": 79.99,
-      "quantite": 25
-    },
-    {
       "id": 2,
       "nom": "Souris sans fil",
       "description": "Souris ergonomique rechargeable avec capteur haute précision.",
@@ -69,6 +62,51 @@
       "description": "Nouvelle Iphone",
       "prix": 810,
       "quantite": 10
+    },
+    {
+      "id": 12,
+      "nom": "Imprimante verte",
+      "description": "Imprimante jet d’encre ",
+      "prix": 89.99,
+      "quantite": 8
+    },
+    {
+      "id": 13,
+      "nom": "Iphone 18",
+      "description": "Imprimante jet d’encre ",
+      "prix": 89.99,
+      "quantite": 8
+    },
+    {
+      "id": 14,
+      "nom": "Iphone 18",
+      "description": "Imprimante jet d’encre "
+    },
+    {
+      "id": 15,
+      "nom": "Iphone 18",
+      "description": "Imprimante jet d’encre "
+    },
+    {
+      "id": 16,
+      "nom": "Iphone 18",
+      "description": "Imprimante jet d’encre "
+    },
+    {
+      "id": 17,
+      "nom": "Iphone 18",
+      "description": "Imprimante jet d’encre "
+    },
+    {
+      "id": 18,
+      "name": "Iphone 18",
+      "description": "Imprimante jet d’encre "
+    },
+    {
+      "id": 19
+    },
+    {
+      "id": 20
     }
   ]
 }

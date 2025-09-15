@@ -17,12 +17,6 @@ export class ProductService {
       await fs.access(this.dbPath);
     } catch {
       console.error("Il n'y a pas de json");
-      // const initial: DbShape = { products: [] };
-      // await fs.writeFile(
-      //   this.dbPath,
-      //   JSON.stringify(initial, null, 2),
-      //   'utf-8',
-      // );
     }
   }
 
@@ -66,7 +60,7 @@ export class ProductService {
     db.products = db.products.filter((p) => p.id !== id);
 
     if (db.products.length === before) {
-      throw new Error(`Product this id=${id} is not found`);
+      return { succes: false, message: `Product this id=${id} is not found` };
     }
     await this.writeDB(db);
     return { succes: true, message: 'the product has been deleted' };
