@@ -50,5 +50,26 @@ export class ProductService {
     return db.products;
   }
 
+  async create(createProductDto: CreateProductDto) {
+    const db = await this.readDB();
+    const newProduct: Product = {
+      id: this.nextId(db.products),
+      ...createProductDto,
+    };
+    db.products.push(newProduct);
+    await this.writeDB(db);
+    return { succues: true, message: newProduct };
+  }
 
+  async remove(id: number) {
+    const db = await this.readDB();
+    const before = db.products.length;
+    db.products = db.products.filter((p) => p.id !== id);
+
+    if (db.products.length === before) {
+      throw new Error(`Product this id=${id} is not found`);
+    }
+    await this.writeDB(db);
+    return { succes: true, message: 'the product has been deleted' };
+  }
 }
