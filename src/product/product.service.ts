@@ -1,26 +1,49 @@
 import { Injectable } from '@nestjs/common';
 import { CreateProductDto } from './dto/create-product.dto';
 import { UpdateProductDto } from './dto/update-product.dto';
+import { Product } from './entities/product.entity';
+import { promises as fs } from 'fs';
+import { join } from 'path';
+
+type DbShape = { products: Product[] };
 
 @Injectable()
 export class ProductService {
-  create(createProductDto: CreateProductDto) {
-    return 'This action adds a new product';
+  //json path
+  private readonly dbPath = join(process.cwd(), 'db.json');
+
+  //to be sure that the json exist
+  private async ensureDb(): Promise<void> {
+    try {
+      await fs.access(this.dbPath);
+    } catch {
+      console.error("Il n'y a pas de json");
+      // const initial: DbShape = { products: [] };
+      // await fs.writeFile(
+      //   this.dbPath,
+      //   JSON.stringify(initial, null, 2),
+      //   'utf-8',
+      // );
+    }
   }
 
-  findAll() {
-    return `This action returns all product`;
+  //return all the data in the json
+  private async readDB(): Promise<DbShape> {
+    await this.ensureDb();
+    const raw = await fs.readFile(this.dbPath, 'utf-8');
+    return JSON.parse(raw);
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} product`;
+  //write the the new data base
+  private async writeDB(db: DbShape): Promise<void> {
+    await this.ensureDb();
+    await fs.writeFile(this.dbPath, JSON.stringify(db, null, 2), 'utf-8');
   }
 
-  update(id: number, updateProductDto: UpdateProductDto) {
-    return `This action updates a #${id} product`;
+  //calulate the new id
+  private nextId(products: Product[]): number {
+    return products.length ? Math.max(...products.map((p) => p.id)) + 1 : 1;
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} product`;
-  }
+
 }
