@@ -1,0 +1,74 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "nom": "Clavier mécanique",
+      "description": "Clavier mécanique rétroéclairé avec switches rouges.",
+      "prix": 79.99,
+      "quantite": 25
+    },
+    {
+      "id": 2,
+      "nom": "Souris sans fil",
+      "description": "Souris ergonomique rechargeable avec capteur haute précision.",
+      "prix": 39.9,
+      "quantite": 40
+    },
+    {
+      "id": 3,
+      "nom": "Écran 27 pouces",
+      "description": "Moniteur LED 27 pouces Full HD avec dalle IPS.",
+      "prix": 189.0,
+      "quantite": 12
+    },
+    {
+      "id": 4,
+      "nom": "Casque audio",
+      "description": "Casque Bluetooth avec réduction de bruit active.",
+      "prix": 129.5,
+      "quantite": 18
+    },
+    {
+      "id": 5,
+      "nom": "Disque SSD 1To",
+      "description": "SSD NVMe M.2 haute performance 3500 Mo/s.",
+      "prix": 115.0,
+      "quantite": 30
+    },
+    {
+      "id": 6,
+      "nom": "Imprimante multifonction",
+      "description": "Imprimante jet d’encre Wi-Fi avec scanner intégré.",
+      "prix": 89.99,
+      "quantite": 8
+    },
+    {
+      "id": 7,
+      "nom": "Webcam HD",
+      "description": "Webcam USB 1080p avec micro intégré.",
+      "prix": 49.99,
+      "quantite": 22
+    },
+    {
+      "id": 8,
+      "nom": "Chaise de bureau",
+      "description": "Chaise ergonomique avec support lombaire ajustable.",
+      "prix": 149.0,
+      "quantite": 15
+    },
+    {
+      "id": 9,
+      "nom": "Tablette 10 pouces",
+      "description": "Tablette Android avec écran tactile 10 pouces et 64 Go.",
+      "prix": 210.0,
+      "quantite": 10
+    },
+    {
+      "id": 10,
+      "nom": "Enceinte Bluetooth",
+      "description": "Enceinte portable résistante à l’eau avec autonomie 12h.",
+      "prix": 59.99,
+      "quantite": 35
+    }
+  ]
+}
